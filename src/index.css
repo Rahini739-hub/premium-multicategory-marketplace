@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Permanent Marker", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Exact 60 / 30 / 10 Palette: Sand (60%) / Bark (30%) / Rust (10%) */
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f5eee0;
+  --color-sand-200: #efe6d5;
+  --color-sand-300: #e2d4bc;
+  --color-sand-400: #ccb99b;
+  --color-sand-500: #b29b7a;
+
+  --color-bark-950: #160d09;
+  --color-bark-900: #22150f;
+  --color-bark-800: #2e1d15;
+  --color-bark-700: #3f291e;
+  --color-bark-600: #593e30;
+  --color-bark-500: #755847;
+  --color-bark-400: #997d6b;
+
+  --color-rust-700: #7d2d14;
+  --color-rust-600: #9c3b1c;
+  --color-rust-500: #b54724;
+  --color-rust-400: #cf623d;
+  --color-rust-100: #f1dcd3;
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-bark-900);
+    background-color: var(--color-sand-200);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  .font-marker {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== Signature Liquid Metal Silver Buttons ===== */
+.btn-liquid-metal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #160d09;
+  background: linear-gradient(
+    135deg,
+    #f9fafb 0%,
+    #cfd4da 18%,
+    #f2f4f6 36%,
+    #9299a3 54%,
+    #e5e8ec 74%,
+    #b7bec7 90%,
+    #f4f5f7 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(22, 13, 9, 0.2),
+    0 6px 18px rgba(22, 13, 9, 0.24),
+    0 1px 3px rgba(22, 13, 9, 0.2);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-liquid-metal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.75) 45%,
+    rgba(255, 255, 255, 0.25) 55%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-liquid-metal > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-liquid-metal:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 5px rgba(22, 13, 9, 0.24),
+    0 10px 24px rgba(22, 13, 9, 0.32),
+    0 2px 5px rgba(22, 13, 9, 0.22);
+}
+
+.btn-liquid-metal:hover::before {
+  transform: translateX(130%);
+}
+
+.btn-liquid-metal:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(22, 13, 9, 0.24),
+    0 2px 8px rgba(22, 13, 9, 0.2);
+}
+
+.btn-liquid-metal:focus-visible {
+  outline: 2px solid #b54724;
+  outline-offset: 2px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn-liquid-metal::before {
+    display: none;
+  }
+}

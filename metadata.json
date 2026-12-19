@@ -1,0 +1,6 @@
+{
+  "name": "Multi-Category Marketplace",
+  "description": "A premium multi-category e-commerce marketplace featuring fashion, electronics, home & furniture, beauty, grocery, sports, books, and toys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
